@@ -160,7 +160,7 @@ function clamp(v, low, high) { return Math.max(low, Math.min(high, v)); }
 function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
 
 function smoothPoint(raw) {
-  if (points.length && dist(points[points.length - 1], raw) < 7) return;
+  if (points.length && dist(points[points.length - 1], raw) < 2.5) return;
   points.push({ x: clamp(raw.x, 12, 788), y: clamp(raw.y, 14, 456) });
   drawRoute();
 }
@@ -169,8 +169,31 @@ function routeD(route) {
   if (!route.length) return '';
   if (route.length === 1) return `M${route[0].x} ${route[0].y}`;
   let d = `M${route[0].x.toFixed(1)} ${route[0].y.toFixed(1)}`;
-  for (let i = 1; i < route.length; i++) d += ` L${route[i].x.toFixed(1)} ${route[i].y.toFixed(1)}`;
+  for (let i = 1; i < route.length - 1; i++) {
+    const mid = { x: (route[i].x + route[i + 1].x) / 2, y: (route[i].y + route[i + 1].y) / 2 };
+    d += ` Q${route[i].x.toFixed(1)} ${route[i].y.toFixed(1)} ${mid.x.toFixed(1)} ${mid.y.toFixed(1)}`;
+  }
+  const last = route.at(-1), before = route.at(-2);
+  d += ` Q${before.x.toFixed(1)} ${before.y.toFixed(1)} ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
   return d;
+}
+
+function flightCurve(route) {
+  if (route.length < 3) return route;
+  const curve = [route[0]];
+  for (let i = 0; i < route.length - 1; i++) {
+    const p0 = route[Math.max(0, i - 1)], p1 = route[i];
+    const p2 = route[i + 1], p3 = route[Math.min(route.length - 1, i + 2)];
+    const steps = Math.max(2, Math.ceil(dist(p1, p2) / 5));
+    for (let j = 1; j <= steps; j++) {
+      const t = j / steps, t2 = t * t, t3 = t2 * t;
+      curve.push({
+        x: clamp(.5 * (2*p1.x + (-p0.x+p2.x)*t + (2*p0.x-5*p1.x+4*p2.x-p3.x)*t2 + (-p0.x+3*p1.x-3*p2.x+p3.x)*t3), 12, 788),
+        y: clamp(.5 * (2*p1.y + (-p0.y+p2.y)*t + (2*p0.y-5*p1.y+4*p2.y-p3.y)*t2 + (-p0.y+3*p1.y-3*p2.y+p3.y)*t3), 14, 456),
+      });
+    }
+  }
+  return curve;
 }
 
 function drawRoute() {
@@ -260,40 +283,42 @@ function showBoardChip(message) {
 function beginDraw(event) {
   if (phase !== 'ready') return;
   const p = pointerPoint(event);
-  if (dist(p, START) > 58) {
+  if (dist(p, START) > 82) {
     showToast('Begin at the orange circle by the flock.');
     showBoardChip('Start your line at the flock ↙');
     return;
   }
   drawing = true;
-  points = [START, p];
+  svg.classList.add('is-drawing');
+  points = [START];
   phase = 'drawing';
   svg.setPointerCapture?.(event.pointerId);
-  smoothPoint(p);
-  $('map-caption').textContent = 'KEEP DRAWING · GUIDE THEM HOME';
+  if (dist(p, START) > 2.5) smoothPoint(p);
+  $('map-caption').textContent = 'DOODLE YOUR WAY HOME · CURVES WELCOME';
 }
 
 function moveDraw(event) {
   if (!drawing) return;
-  smoothPoint(pointerPoint(event));
+  for (const sample of (event.getCoalescedEvents?.() || [event])) smoothPoint(pointerPoint(sample));
 }
 
 function endDraw(event) {
   if (!drawing) return;
   drawing = false;
+  svg.classList.remove('is-drawing');
   const end = pointerPoint(event);
-  if (dist(end, NEST) > 66 || points.length < 2) {
+  if (dist(end, NEST) > 92 || points.length < 2) {
     points = [];
     phase = 'ready';
     drawRoute();
-    $('map-caption').textContent = 'DRAG TO DRAW · RELEASE TO FLY';
-    showToast('Finish your path at the nest on the right.');
+    $('map-caption').textContent = 'DOODLE A PATH · CURVES WELCOME';
+    showToast('Keep doodling until you reach the green nest.');
     return;
   }
   points[points.length - 1] = NEST;
   phase = 'ready';
   drawRoute();
-  const forecast = calculateFlight(points).filter((bird) => bird.safe).length;
+  const forecast = calculateFlight(flightCurve(points)).filter((bird) => bird.safe).length;
   const caughtThermals = routeThermalCount(points);
   $('map-caption').textContent = caughtThermals ? `THERMAL CAUGHT · ${forecast} BIRDS LOOK SAFE` : `PATH SET · ${forecast} BIRDS LOOK SAFE`;
   $('fly-button').innerHTML = `<span>TAKE FLIGHT · ${forecast}/7 LOOK SAFE</span><span class="button-arrow">↗</span>`;
@@ -403,7 +428,7 @@ function fly() {
   flightTrailPoints = offsets.map(() => []);
   flightTrailNodes = offsets.map((_, i) => el('path', { class: 'flight-trail', 'data-trail': i }, trailLayer));
   flightFrame = 0;
-  const route = points.map((p) => ({ ...p }));
+  const route = flightCurve(points.map((p) => ({ ...p })));
   const results = calculateFlight(route);
   const started = performance.now();
   const duration = 3800;
@@ -435,7 +460,7 @@ function reset() {
   $('fly-button').innerHTML = '<span>DRAW A FLIGHT PATH</span><span class="button-arrow">↗</span>';
   $('reset-button').hidden = true;
   $('turn-label').innerHTML = `YOUR TURN <span>${String(Math.min(attempts + 1, 99)).padStart(2,'0')} / ∞</span>`;
-  $('map-caption').textContent = 'DRAG TO DRAW · RELEASE TO FLY';
+  $('map-caption').textContent = 'DOODLE A PATH · CURVES WELCOME';
   $('microcopy').textContent = 'Start at the flock. Finish at the nest.';
   addFlock();
 }
@@ -468,8 +493,8 @@ function init() {
   addFlock();
   svg.addEventListener('pointerdown', (event) => { event.preventDefault(); beginDraw(event); });
   svg.addEventListener('pointermove', (event) => { if (drawing) { event.preventDefault(); moveDraw(event); } });
-  svg.addEventListener('pointerup', endDraw);
-  svg.addEventListener('pointercancel', endDraw);
+  svg.addEventListener('pointerup', (event) => { if (drawing) moveDraw(event); endDraw(event); });
+  svg.addEventListener('pointercancel', (event) => { if (drawing) moveDraw(event); endDraw(event); });
   $('fly-button').addEventListener('click', fly);
   $('reset-button').addEventListener('click', reset);
   $('share-button').addEventListener('click', copyFlight);
@@ -478,3 +503,4 @@ function init() {
 }
 
 init();
+
