@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f2e9" />
+  <title>Murmuration — a daily flight</title>
+  <link rel="stylesheet" href="./splash.css" />
+</head>
+<body>
+  <main class="splash" aria-label="Murmuration daily game">
+    <div class="splash-top">
+      <div class="wordmark"><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M3 17c4-8 8-8 12 0M16 11c4-8 8-8 12 0M27 18c3-6 6-6 9 0"/><circle cx="9" cy="17" r="2"/><circle cx="22" cy="11" r="2"/><circle cx="32" cy="18" r="2"/></svg><span>murmuration<span class="period">.</span></span></div>
+      <span class="daily-badge"><i></i> TODAY’S FLIGHT</span>
+    </div>
+    <div class="splash-main">
+      <div class="copy">
+        <p class="eyebrow">A LITTLE GAME ABOUT A BIG SKY</p>
+        <h1>Bring them<br /><em>all home.</em></h1>
+        <p class="description">Draw a path through the wind. Guide seven little birds to their nest.</p>
+        <div class="today"><span id="date">—</span><b>·</b><span id="puzzle">A new sky every day</span></div>
+        <button id="play" type="button">TAKE FLIGHT <span>↗</span></button>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <svg viewBox="0 0 340 230">
+          <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#dae7d8"/><stop offset="1" stop-color="#f0d8bd"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff8db" stop-opacity=".95"/><stop offset="1" stop-color="#fff0cb" stop-opacity="0"/></radialGradient></defs>
+          <rect width="340" height="230" rx="18" fill="url(#wash)"/><circle cx="237" cy="67" r="76" fill="url(#glow)"/><circle cx="237" cy="67" r="19" fill="#fff2d2"/>
+          <path d="M0 157 52 114l39 21 55-65 50 54 48-37 45 39 51-24v128H0Z" fill="#9ca58e"/><path d="M0 177 66 142l48 23 51-24 56 32 55-27 64 31v53H0Z" fill="#768d79"/><path d="M0 189c56-18 90 11 144-5s91-8 130 9 50 2 66-6v43H0Z" fill="#526e64"/>
+          <path d="M55 87c42-17 64-16 92-7m-64 33c35-10 61-9 83-2m71 14c24-9 43-9 60-3" fill="none" stroke="#fff9ed" stroke-width="2" stroke-dasharray="8 7" stroke-linecap="round" opacity=".76"/>
+          <g fill="#405b55"><path d="M111 89q8-8 16 0-8 4-16 0Zm30-13q8-8 16 0-8 4-16 0Zm28 17q8-8 16 0-8 4-16 0Zm27-8q8-8 16 0-8 4-16 0Zm24 19q8-8 16 0-8 4-16 0Zm-87 14q8-8 16 0-8 4-16 0Zm44 4q8-8 16 0-8 4-16 0Z"/></g>
+          <g fill="#344f49"><path d="m19 190 11-42 11 42h-7l10 14H16l10-14Zm270-1 14-52 14 52h-9l14 17h-38l14-17Z"/></g>
+          <circle cx="297" cy="179" r="18" fill="#e3ead8" stroke="#6c8268" stroke-dasharray="3 3"/><path d="M285 182q12-12 24 0" fill="none" stroke="#76876a" stroke-width="3" stroke-linecap="round"/>
+          <text x="170" y="214" text-anchor="middle" fill="#f1eee0" font-size="7" font-family="Courier New" letter-spacing="2">ONE SKY · ONE FLOCK · EVERY DAY</text>
+        </svg>
+        <span class="spark">✳</span>
+      </div>
+    </div>
+    <div class="splash-foot"><span>ONE QUICK FLIGHT · YOUR ROUTE IS YOURS</span><span class="wind" id="wind">↗ &nbsp;A LITTLE WIND TODAY</span></div>
+  </main>
+  <script type="module" src="./splash.js"></script>
+</body>
+</html>
+
