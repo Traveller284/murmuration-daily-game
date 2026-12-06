@@ -23,9 +23,11 @@ Open the local Vite URL. The preview opens the complete game; the Reddit feed ca
 ## Controls
 
 - Press or touch inside the orange flock marker and drag a route to the green nest marker.
-- Keep the route clear of storm pockets and leave room for the wind drift.
-- Release at the nest, then choose **Fly the flock**.
-- Your best result for today's sky is saved for this subreddit. You can retry freely to explore routes.
+- Keep the route clear of storm clouds. Golden thermal rings soften the wind when the flock passes close to them.
+- Release at the nest to see the flight forecast and whether your line catches an updraft.
+- Press **Take Flight** to launch the flock.
+- Follow the birds during the flight, improve your best score, and build a daily streak.
+- Your best result for today's sky is saved on this device in the Render preview or in Reddit for this subreddit. You can retry freely to explore routes.
 
 ## Project structure
 
@@ -33,7 +35,7 @@ Open the local Vite URL. The preview opens the complete game; the Reddit feed ca
 - `src/client/game.html` — expanded daily game and community result card
 - `src/client/index.html` — local preview entry point
 - `src/client/style.css` — responsive visual design and motion
-- `src/client/main.js` — deterministic daily sky, touch drawing, wind physics, collision scoring, animation, Reddit score sync, and share card
+- `src/client/main.js` — daily sky, thermal wind physics, route forecast, flock animation, collision scoring, streaks, Reddit score sync, and share card
 - `src/server/index.ts` — post creation and Redis-backed community scores
 - `devvit.json` — Reddit app configuration
 - `vite.config.ts` — Devvit-aware Vite build
@@ -50,4 +52,3 @@ Open the local Vite URL. The preview opens the complete game; the Reddit feed ca
 - [ ] Capture a sub-60-second demo video showing play inside Reddit
 
 For the hackathon's exact deadlines and submission requirements, see the [official rules](https://redditgameofday2026.devpost.com/rules).
-
