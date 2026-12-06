@@ -37,9 +37,10 @@
           <div class="sky-frame" id="sky-frame">
             <svg id="sky" class="sky" viewBox="0 0 800 470" role="img" aria-label="Draw a flight path through the sky to the nest">
               <defs>
-                <linearGradient id="skywash" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#dce9db"/><stop offset=".54" stop-color="#f4e5ca"/><stop offset="1" stop-color="#e8c2a3"/></linearGradient>
-                <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#657f70"/><stop offset=".5" stop-color="#85917a"/><stop offset="1" stop-color="#506b67"/></linearGradient>
-                <radialGradient id="sunwash"><stop stop-color="#fff9dc" stop-opacity=".95"/><stop offset="1" stop-color="#ffe3a4" stop-opacity="0"/></radialGradient>
+                <linearGradient id="skywash" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#91b8c2"/><stop offset=".48" stop-color="#e7c7ac"/><stop offset="1" stop-color="#efab7a"/></linearGradient>
+                <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#385d59"/><stop offset=".5" stop-color="#698276"/><stop offset="1" stop-color="#314d54"/></linearGradient>
+                <radialGradient id="sunwash"><stop stop-color="#fff8dc" stop-opacity="1"/><stop offset=".34" stop-color="#ffe9b3" stop-opacity=".72"/><stop offset="1" stop-color="#ffe3a4" stop-opacity="0"/></radialGradient>
+                <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4da" stop-opacity="0"/><stop offset="1" stop-color="#fff4da" stop-opacity=".3"/></linearGradient>
                 <pattern id="grain" width="180" height="180" patternUnits="userSpaceOnUse"><circle cx="9" cy="12" r=".8" fill="#344742" opacity=".10"/><circle cx="81" cy="46" r=".65" fill="#344742" opacity=".08"/><circle cx="152" cy="121" r=".7" fill="#fff" opacity=".33"/><circle cx="43" cy="152" r=".6" fill="#344742" opacity=".08"/></pattern>
                 <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
                 <filter id="shadow"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#203a39" flood-opacity=".18"/></filter>
@@ -47,17 +48,25 @@
               </defs>
               <g clip-path="url(#scene-clip)">
                 <rect width="800" height="470" fill="url(#skywash)"/>
-                <circle cx="561" cy="142" r="150" fill="url(#sunwash)"/>
-                <circle cx="561" cy="142" r="37" fill="#fff3ce" opacity=".8"/>
-                <g class="clouds" opacity=".54" fill="#fff8e9"><path d="M107 107c4-17 28-23 41-10 6-20 37-19 42 2 19-9 37 11 26 27H117c-15 0-19-10-10-19Z"/><path d="M597 229c4-15 24-20 36-9 5-18 32-17 36 2 17-8 32 10 19 24h-80c-14 0-18-9-11-17Z" opacity=".66"/></g>
+                <circle cx="561" cy="142" r="205" fill="url(#sunwash)"/>
+                <g class="sun-rays" transform="translate(561 142)" stroke="#fff1c7" stroke-width="2" opacity=".42"><path d="M0-54v-15M38-38l11-11M54 0h16M38 38l12 12M0 54v16M-38 38l-12 12M-54 0h-16M-38-38l-12-12"/></g>
+                <circle cx="561" cy="142" r="37" fill="#fff3ce" opacity=".9" class="sun-disc"/>
+                <circle cx="561" cy="142" r="48" fill="none" stroke="#fff4d7" stroke-width="1" opacity=".45"/>
+                <g class="clouds cloud-one" opacity=".68" fill="#fff7e9"><path d="M107 107c4-17 28-23 41-10 6-20 37-19 42 2 19-9 37 11 26 27H117c-15 0-19-10-10-19Z"/><path d="M597 229c4-15 24-20 36-9 5-18 32-17 36 2 17-8 32 10 19 24h-80c-14 0-18-9-11-17Z" opacity=".72"/></g>
+                <g class="clouds cloud-two" opacity=".38" fill="#fff5e2"><path d="M280 134c6-14 24-18 35-8 6-15 29-14 32 2 13-6 27 8 17 19h-71c-13 0-17-7-13-13Z"/><path d="M33 218c5-13 23-16 33-6 5-15 27-14 30 2 13-6 25 8 16 18H45c-12 0-16-7-12-14Z"/></g>
                 <g class="far-hills" fill="#9ca28a" opacity=".7"><path d="M0 318 93 265l73 35 102-95 84 83 86-63 84 74 93-106 91 95 94-63v190H0Z"/><path d="M0 345 123 293l72 32 96-50 92 58 98-38 88 41 97-63 134 61v136H0Z" fill="#7f927c"/></g>
+                <path d="M0 355c116-42 176 14 274-8s161-26 257 1 181 11 269-18v125H0Z" fill="#a8a184" opacity=".55"/>
                 <path d="M0 370c116-42 176 14 274-8s161-26 257 1 181 11 269-18v125H0Z" fill="url(#horizon)"/>
                 <path d="M0 405c132-34 207 31 327-4s196-16 287 8 136 3 186-9v70H0Z" fill="#536f64" opacity=".82"/>
                 <g class="treeline" fill="#344f49"><path d="m22 380 15-65 14 65h-9l14 22H17l14-22Zm78 3 12-52 12 52h-8l12 19H92l12-19Zm611-11 18-76 17 76h-11l18 28h-48l18-28Zm44 17 12-53 12 53h-8l13 20h-35l13-20Z"/></g>
                 <g fill="url(#grain)"><rect width="800" height="470"/></g>
-                <g id="wind-streams" opacity=".5"><path d="M85 168c101-37 190-34 275-2"/><path d="M227 204c88-28 158-26 218-8"/><path d="M425 85c54-17 100-15 143-1"/></g>
+                <g class="distant-flock" fill="none" stroke="#45666a" stroke-linecap="round" stroke-width="2.3" opacity=".74"><path d="M179 174q8-10 16 0 8-10 16 0"/><path d="M226 148q6-8 12 0 6-8 12 0"/><path d="M356 185q7-9 14 0 7-9 14 0"/><path d="M677 145q6-8 12 0 6-8 12 0"/></g>
+                <rect x="0" y="230" width="800" height="160" fill="url(#mist)"/>
+                <g id="wind-streams" opacity=".56"><path d="M85 168c101-37 190-34 275-2"/><path d="M227 204c88-28 158-26 218-8"/><path d="M425 85c54-17 100-15 143-1"/></g>
+                <g id="thermals"></g>
                 <g id="hazards"></g>
                 <g id="route-layer"><path id="route-under" class="route-under" d=""/><path id="route-path" class="route-path" d=""/><g id="route-nodes"></g></g>
+                <g id="flight-trails"></g>
                 <g id="flight-birds"></g>
                 <g id="markers"></g>
                 <rect class="sky-grain" width="800" height="470" fill="url(#grain)"/>
@@ -68,18 +77,20 @@
             <div class="map-caption" id="map-caption">DRAG TO DRAW · RELEASE TO FLY</div>
             <div class="sparkle sparkle-one">✳</div><div class="sparkle sparkle-two">✳</div>
           </div>
-          <div class="board-footer"><div class="legend"><span><i class="legend-dot start-dot"></i>THE FLOCK</span><span><i class="legend-dot nest-dot"></i>THE NEST</span><span><i class="legend-hazard">✦</i>STORM POCKET</span></div><div class="mobile-hint">Draw a path with your finger</div></div>
+          <div class="board-footer"><div class="legend"><span><i class="legend-dot start-dot"></i>THE FLOCK</span><span><i class="legend-dot nest-dot"></i>THE NEST</span><span><i class="legend-hazard">✦</i>STORM</span><span><i class="legend-thermal">✧</i>THERMAL</span></div><div class="mobile-hint">Drag from the flock · release at the nest</div></div>
         </div>
 
         <aside class="side-column">
           <div class="mission-card">
             <div class="section-kicker"><span class="tiny-star">✳</span> YOUR MISSION</div>
             <h2>Give them<br />a way through.</h2>
-            <p class="mission-text">Draw one path from the flock to the nest. The breeze will nudge your birds off course, so leave a little room to drift.</p>
+            <p class="mission-text">Drag from the flock to the nest. Dodge storm clouds, then skim a golden thermal to soften the wind and bring everyone home.</p>
             <div class="mission-stats">
               <div><span class="stat-value" id="birds-value">07</span><span class="stat-label">IN YOUR FLOCK</span></div>
               <div class="stat-rule"></div>
               <div><span class="stat-value" id="saved-value">—</span><span class="stat-label">HOME TODAY</span></div>
+              <div class="stat-rule"></div>
+              <div><span class="stat-value" id="streak-value">00</span><span class="stat-label">DAY STREAK</span></div>
             </div>
             <button class="fly-button" id="fly-button" disabled><span>DRAW A FLIGHT PATH</span><span class="button-arrow">↗</span></button>
             <button class="reset-button" id="reset-button" hidden>↺ &nbsp;TRY A NEW ROUTE</button>
@@ -113,4 +124,3 @@
     <script type="module" src="./main.js"></script>
   </body>
 </html>
-
